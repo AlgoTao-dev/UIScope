@@ -2,13 +2,13 @@
 
 **UIScope** 对 **Vue 3** 与 **React** 界面源码做静态分析，输出标准结构 **`ScanResult`**（JSON / Markdown），包括组件嵌套、设计类样式覆盖与溯源、界面 **切面**（如筛选区、列表区、表单区）以及 UX 契约项。
 
-适用于 **CI 门禁**、维护报告与 **编码 Agent** 工作流。推荐先执行 **`npx -y @uiscope/core install`** 安装技能（见[快速上手](#快速上手)）；包形态对齐 [Modern Web Guidance](https://github.com/googlechrome/modern-web-guidance) pi-package。设计库通过 **`--preset <id>`** 接入，扫描内核不写死厂商实现。
+适用于 **CI 门禁**、维护报告与 **编码 Agent** 工作流。推荐先执行 **`npx -y @algotao/uiscope install`** 安装技能（见[快速上手](#快速上手)）；包形态对齐 [Modern Web Guidance](https://github.com/googlechrome/modern-web-guidance) pi-package。设计库通过 **`--preset <id>`** 接入，扫描内核不写死厂商实现。
 
 [快速上手](#快速上手) · [为何需要](#为何需要) · [你能得到什么](#你能得到什么) · [关键特性](#关键特性) · [适合谁](#适合谁) · [CLI](#cli-参考) · [API](#程序化-api)
 
 [![Node.js](https://img.shields.io/badge/node-%3E%3D18-339933?logo=node.js&logoColor=white)](package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![npm package](https://img.shields.io/npm/v/@uiscope/core?label=npm)](https://www.npmjs.com/package/@uiscope/core)
+[![npm package](https://img.shields.io/npm/v/@algotao/uiscope?label=npm)](https://www.npmjs.com/package/@algotao/uiscope)
 
 [English](README.md) | 简体中文 · [仓库](https://github.com/AlgoTao-dev/uiscope)
 
@@ -47,7 +47,7 @@
 
 | 特性 | 说明 |
 | --- | --- |
-| **Vue + React 一次跑完** | `@uiscope/core/vue`、`/react`；默认在 `--root` 下同时扫描 |
+| **Vue + React 一次跑完** | `@algotao/uiscope/vue`、`/react`；默认在 `--root` 下同时扫描 |
 | **按深度选模式** | `ux` 偏快（切面 + 规则）；`all` 含树、样式、切面与 core-ux |
 | **CI 可门禁** | `--fail-on-warn` 有告警时退出码 `1` |
 | **Agent 友好体量** | `--json`、`--out`（附同名 `.json`）；`read` 先计数再按区段读取 |
@@ -76,10 +76,10 @@
 在**应用仓库根目录**执行：
 
 ```bash
-npx -y @uiscope/core install
+npx -y @algotao/uiscope install
 ```
 
-将 [`uiscope-ux-optimize`](skills/uiscope-ux-optimize/SKILL.md) 安装到 `.cursor/skills/`。用户级：`npx -y @uiscope/core install --global`（`~/.cursor/skills`）。
+将 [`uiscope-ux-optimize`](skills/uiscope-ux-optimize/SKILL.md) 安装到 `.cursor/skills/`。用户级：`npx -y @algotao/uiscope install --global`（`~/.cursor/skills`）。
 
 其他来源：
 
@@ -88,18 +88,18 @@ npx skills add AlgoTao-dev/uiscope
 pi install git:github.com/AlgoTao-dev/uiscope
 ```
 
-说明：`npx -y @uiscope/core install --help`。
+说明：`npx -y @algotao/uiscope install --help`。
 
 ### 不添加 devDependency 的扫描
 
 ```bash
-npx -y @uiscope/core ux --root src --json
+npx -y @algotao/uiscope ux --root src --json
 ```
 
 ### 将 CLI 装进项目
 
 ```bash
-npm install --save-dev @uiscope/core
+npm install --save-dev @algotao/uiscope
 uiscope all --root app --fail-on-warn
 ```
 
@@ -142,7 +142,7 @@ uiscope [子命令] [选项]
 uiscope -h
 ```
 
-安装后用 `uiscope …`；未安装时用 `npx -y @uiscope/core …`，参数相同。
+安装后用 `uiscope …`；未安装时用 `npx -y @algotao/uiscope …`，参数相同。
 
 ### 子命令
 
@@ -189,7 +189,7 @@ uiscope read --file .local/uiscope-ux-report.json --section uxFindings --offset 
 ### 可选配置
 
 ```ts
-import type { UiscopeConfig } from '@uiscope/core';
+import type { UiscopeConfig } from '@algotao/uiscope';
 
 export default {
   roots: ['app', 'src'],
@@ -205,7 +205,7 @@ export default {
 } satisfies Partial<UiscopeConfig>;
 ```
 
-Preset 加载顺序：`presetModules` → 包内 `presets/<id>/` → npm `@uiscope/preset-<id>`。
+Preset 加载顺序：`presetModules` → 包内 `presets/<id>/` → npm `@algotao/preset-<id>`。
 
 **局限：** 自动导入标签可能为 `unknown`；`v-for` / 部分列表 JSX 覆盖不完整；样式溯源偏 Vue 模板锚点。
 
@@ -223,7 +223,7 @@ import {
   readScanReportSectionFromFile,
   readTextReportLines,
   sliceScanReportSection,
-} from '@uiscope/core';
+} from '@algotao/uiscope';
 ```
 
 `runScan({ cwd, config, mode, … })` 返回 `ScanResult`。
@@ -232,7 +232,7 @@ import {
 
 ## Agent 技能
 
-安装：`npx -y @uiscope/core install`。技能定义：[skills/uiscope-ux-optimize/SKILL.md](skills/uiscope-ux-optimize/SKILL.md)；运行器可用 bin `uiscope-ux-optimize`。插件清单见 `plugin.json`、`.cursor-plugin/`、`.agents/plugins/`（形态同 [Modern Web Guidance](https://github.com/googlechrome/modern-web-guidance)）。
+安装：`npx -y @algotao/uiscope install`。技能定义：[skills/uiscope-ux-optimize/SKILL.md](skills/uiscope-ux-optimize/SKILL.md)；运行器可用 bin `uiscope-ux-optimize`。插件清单见 `plugin.json`、`.cursor-plugin/`、`.agents/plugins/`（形态同 [Modern Web Guidance](https://github.com/googlechrome/modern-web-guidance)）。
 
 ---
 
@@ -245,7 +245,7 @@ import {
 | `presets/<id>/` | 可选设计库 preset |
 | `skills/` | Agent 技能包 |
 
-导出：`@uiscope/core`、`@uiscope/core/vue`、`@uiscope/core/react`。
+导出：`@algotao/uiscope`、`@algotao/uiscope/vue`、`@algotao/uiscope/react`。
 
 ## 开发
 

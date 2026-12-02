@@ -41,14 +41,14 @@ export function printInstallHints(): void {
   console.log(`${cliTag('install')} Agent skill — ${REPO}`);
   console.log('');
   console.log('This package (recommended):');
-  console.log('  npx -y @uiscope/core install           # .cursor/skills in current project');
-  console.log('  npx -y @uiscope/core install --global  # ~/.cursor/skills');
+  console.log('  npx -y @algotao/uiscope install           # .cursor/skills in current project');
+  console.log('  npx -y @algotao/uiscope install --global  # ~/.cursor/skills');
   console.log('');
   console.log('Alternative registries:');
   console.log('  npx skills add AlgoTao-dev/uiscope');
   console.log(`  pi install git:github.com/AlgoTao-dev/uiscope`);
   console.log('');
-  console.log('After install, agents use the skill to run `uiscope` / `npx -y @uiscope/core …` on your app.');
+  console.log('After install, agents use the skill to run `uiscope` / `npx -y @algotao/uiscope …` on your app.');
   console.log(`Skill source: skills/${SKILL_DIR}/SKILL.md`);
 }
 
@@ -75,7 +75,7 @@ export function runInstallSkill(cwd: string, options: InstallSkillOptions): numb
 
   copyDir(src, dest);
   console.log(`${cliTag('install')} installed → ${dest}`);
-  console.log(`${cliTag('install')} scan: npx -y @uiscope/core ux --root <dir>`);
+  console.log(`${cliTag('install')} scan: npx -y @algotao/uiscope ux --root <dir>`);
   return 0;
 }
 

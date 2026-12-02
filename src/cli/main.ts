@@ -58,7 +58,7 @@ function printHelp() {
   --include-non-ocp     兼容 @ocpui/scan：等同 --all-files
   --library-consumers-only  仅扫描消费设计库的文件（需 libraryImportSources）
   --framework <vue|react>  参与扫描的框架（可重复；默认 vue+react）
-  --preset <id|@pkg>    组件库扩展（可重复；短 id → presets/<id>/ 或外置 @uiscope/preset-<id>）
+  --preset <id|@pkg>    组件库扩展（可重复；短 id → presets/<id>/ 或外置 @algotao/preset-<id>）
   --json                JSON 输出
   --threshold <n>       样式 overrideRuleCount（等同 thresholds.style）
   --config <file>       显式加载配置文件

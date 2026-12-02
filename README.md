@@ -2,13 +2,13 @@
 
 **UIScope** statically analyzes **Vue 3** and **React** UI source and produces a **`ScanResult`** (JSON or Markdown): component trees, design-token style overrides with traces, screen **facets**, and UX contract findings.
 
-Use it in **CI**, maintainer reports, and **coding-agent** workflows. Install the bundled skill with **`npx -y @uiscope/core install`** (see [Quick start](#quick-start)); package layout follows the [Modern Web Guidance](https://github.com/googlechrome/modern-web-guidance) pi-package pattern. Attach a design system with **`--preset <id>`**—the scanner core stays vendor-neutral.
+Use it in **CI**, maintainer reports, and **coding-agent** workflows. Install the bundled skill with **`npx -y @algotao/uiscope install`** (see [Quick start](#quick-start)); package layout follows the [Modern Web Guidance](https://github.com/googlechrome/modern-web-guidance) pi-package pattern. Attach a design system with **`--preset <id>`**—the scanner core stays vendor-neutral.
 
 [Quick start](#quick-start) · [Why](#why) · [What you get](#what-you-get) · [Key capabilities](#key-capabilities) · [Who it's for](#who-its-for) · [CLI](#cli-reference) · [API](#programmatic-api)
 
 [![Node.js](https://img.shields.io/badge/node-%3E%3D18-339933?logo=node.js&logoColor=white)](package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![npm package](https://img.shields.io/npm/v/@uiscope/core?label=npm)](https://www.npmjs.com/package/@uiscope/core)
+[![npm package](https://img.shields.io/npm/v/@algotao/uiscope?label=npm)](https://www.npmjs.com/package/@algotao/uiscope)
 
 English | [简体中文](README.zh-CN.md) · [Repository](https://github.com/AlgoTao-dev/uiscope)
 
@@ -47,7 +47,7 @@ Presets (see [presets/README.md](presets/README.md)) supply library import prefi
 
 | Capability | Description |
 | --- | --- |
-| **Vue + React in one run** | Adapters under `@uiscope/core/vue` and `/react`; default scans both under `--root` |
+| **Vue + React in one run** | Adapters under `@algotao/uiscope/vue` and `/react`; default scans both under `--root` |
 | **Modes for speed vs depth** | `ux` for fast facet + rules; `all` for tree, styles, facets, and core-ux |
 | **CI-friendly exit codes** | `--fail-on-warn` → exit `1` when warnings exist |
 | **Agent-sized reports** | `--json`, `--out` (+ sidecar `.json`); `read` for counts and section slices |
@@ -76,10 +76,10 @@ Presets (see [presets/README.md](presets/README.md)) supply library import prefi
 From your **application repo** root:
 
 ```bash
-npx -y @uiscope/core install
+npx -y @algotao/uiscope install
 ```
 
-Copies the [`uiscope-ux-optimize`](skills/uiscope-ux-optimize/SKILL.md) skill to `.cursor/skills/`. User-wide install: `npx -y @uiscope/core install --global` (`~/.cursor/skills`).
+Copies the [`uiscope-ux-optimize`](skills/uiscope-ux-optimize/SKILL.md) skill to `.cursor/skills/`. User-wide install: `npx -y @algotao/uiscope install --global` (`~/.cursor/skills`).
 
 Other marketplaces:
 
@@ -88,18 +88,18 @@ npx skills add AlgoTao-dev/uiscope
 pi install git:github.com/AlgoTao-dev/uiscope
 ```
 
-List options: `npx -y @uiscope/core install --help`.
+List options: `npx -y @algotao/uiscope install --help`.
 
 ### Scan without adding a devDependency
 
 ```bash
-npx -y @uiscope/core ux --root src --json
+npx -y @algotao/uiscope ux --root src --json
 ```
 
 ### CLI as a project devDependency
 
 ```bash
-npm install --save-dev @uiscope/core
+npm install --save-dev @algotao/uiscope
 uiscope all --root app --fail-on-warn
 ```
 
@@ -142,7 +142,7 @@ uiscope [subcommand] [options]
 uiscope -h
 ```
 
-After install use `uiscope …`; otherwise `npx -y @uiscope/core …` with the same arguments.
+After install use `uiscope …`; otherwise `npx -y @algotao/uiscope …` with the same arguments.
 
 ### Subcommands
 
@@ -189,7 +189,7 @@ uiscope read --file .local/uiscope-ux-report.json --section uxFindings --offset 
 ### Optional config
 
 ```ts
-import type { UiscopeConfig } from '@uiscope/core';
+import type { UiscopeConfig } from '@algotao/uiscope';
 
 export default {
   roots: ['app', 'src'],
@@ -205,7 +205,7 @@ export default {
 } satisfies Partial<UiscopeConfig>;
 ```
 
-Preset load order: `presetModules` → `presets/<id>/` in package → npm `@uiscope/preset-<id>`.
+Preset load order: `presetModules` → `presets/<id>/` in package → npm `@algotao/preset-<id>`.
 
 **Limits:** Auto-imported tags may show as `unknown`; `v-for` / some list JSX are partial; style traces favor Vue template anchors.
 
@@ -223,7 +223,7 @@ import {
   readScanReportSectionFromFile,
   readTextReportLines,
   sliceScanReportSection,
-} from '@uiscope/core';
+} from '@algotao/uiscope';
 ```
 
 `runScan({ cwd, config, mode, … })` returns `ScanResult`.
@@ -232,7 +232,7 @@ import {
 
 ## Agent skill
 
-Install: `npx -y @uiscope/core install`. Skill definition: [skills/uiscope-ux-optimize/SKILL.md](skills/uiscope-ux-optimize/SKILL.md); runners may call bin `uiscope-ux-optimize`. Plugin metadata: `plugin.json`, `.cursor-plugin/`, `.agents/plugins/` (same pattern as [Modern Web Guidance](https://github.com/googlechrome/modern-web-guidance)).
+Install: `npx -y @algotao/uiscope install`. Skill definition: [skills/uiscope-ux-optimize/SKILL.md](skills/uiscope-ux-optimize/SKILL.md); runners may call bin `uiscope-ux-optimize`. Plugin metadata: `plugin.json`, `.cursor-plugin/`, `.agents/plugins/` (same pattern as [Modern Web Guidance](https://github.com/googlechrome/modern-web-guidance)).
 
 ---
 
@@ -245,7 +245,7 @@ Install: `npx -y @uiscope/core install`. Skill definition: [skills/uiscope-ux-op
 | `presets/<id>/` | Optional design-system presets |
 | `skills/` | Agent skill bundle |
 
-Exports: `@uiscope/core`, `@uiscope/core/vue`, `@uiscope/core/react`.
+Exports: `@algotao/uiscope`, `@algotao/uiscope/vue`, `@algotao/uiscope/react`.
 
 ## Development
 

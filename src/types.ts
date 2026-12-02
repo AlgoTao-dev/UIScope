@@ -76,11 +76,11 @@ export interface UiscopeConfig {
   /** 参与扫描的视图框架；默认 vue + react */
   frameworks?: UiscopeFramework[];
   /**
-   * 组件库扩展：短 id（先 `presets/<id>/`，再外置 npm `@uiscope/preset-<id>`）。
+   * 组件库扩展：短 id（先 `presets/<id>/`，再外置 npm `@algotao/preset-<id>`）。
    * 具体库名不得写死在 core；由独立 preset 包提供白名单/角色/import 源。
    */
   presets?: string[];
-  /** 短 id → npm 包名；用于非 `@uiscope/preset-*` 命名的第三方 preset */
+  /** 短 id → npm 包名；用于非 `@algotao/preset-*` 命名的第三方 preset */
   presetModules?: Record<string, string>;
   libraryImportSources: string[];
   libraryRoots: string[];

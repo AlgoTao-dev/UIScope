@@ -10,7 +10,7 @@ const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 function resolvePackageRoot() {
   const require = createRequire(import.meta.url);
   try {
-    return path.dirname(require.resolve('@uiscope/core/package.json'));
+    return path.dirname(require.resolve('@algotao/uiscope/package.json'));
   } catch {
     const fromSkillLayout = path.resolve(scriptDir, '../../..');
     if (fs.existsSync(path.join(fromSkillLayout, 'bin/uiscope.js'))) {
@@ -18,9 +18,9 @@ function resolvePackageRoot() {
     }
     throw new Error(
       [
-        '未找到 @uiscope/core CLI。',
-        '请在该应用仓安装：npm install -D @uiscope/core，然后使用 `uiscope`；',
-        '或一次性：npx -y @uiscope/core <子命令> …。',
+        '未找到 @algotao/uiscope CLI。',
+        '请在该应用仓安装：npm install -D @algotao/uiscope，然后使用 `uiscope`；',
+        '或一次性：npx -y @algotao/uiscope <子命令> …。',
       ].join(' '),
     );
   }

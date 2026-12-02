@@ -25,7 +25,7 @@ function resolvePresetModuleSpec(
   const builtin = builtinPresetFile(presetId);
   if (builtin) return builtin;
   if (presetId.startsWith('@') || presetId.includes('/')) return presetId;
-  return `@uiscope/preset-${presetId}`;
+  return `@algotao/preset-${presetId}`;
 }
 
 function isFilesystemPresetSpec(spec: string): boolean {

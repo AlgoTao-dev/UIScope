@@ -12,7 +12,7 @@ export function renderMarkdownReport(input: MarkdownReportInput): string {
     '',
     '## 1. 内置样式白名单（组件开放样式面）',
     '',
-    '以下为 `@uiscope/core` 维护态清单：`surface=public` 可供消费方合法引用/叠写；`internal` 仅组件内部。',
+    '以下为 `@algotao/uiscope` 维护态清单：`surface=public` 可供消费方合法引用/叠写；`internal` 仅组件内部。',
     '',
     '| 类名 | 分类 | 开放面 | 承载组件 | 说明 |',
     '| --- | --- | --- | --- | --- |',

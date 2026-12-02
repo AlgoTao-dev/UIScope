@@ -1,7 +1,7 @@
 ---
 name: uiscope-ux-optimize
 description: >-
-  Runs @uiscope/core UX + style/nest architecture audit, reads ScanResult and facet/tree
+  Runs @algotao/uiscope UX + style/nest architecture audit, reads ScanResult and facet/tree
   signals, then implements an agreed architecture round (style override convergence, nesting
   splits, facet extraction) when the user authorizes execution without re-stating steps;
   otherwise presents grouped options via AskQuestion. Use for Vue/React UI layout, interaction,
@@ -20,23 +20,23 @@ description: >-
 在**应用仓库根目录**：
 
 ```bash
-npx -y @uiscope/core install
+npx -y @algotao/uiscope install
 ```
 
-用户级：`npx -y @uiscope/core install --global`。亦可 `npx skills add AlgoTao-dev/uiscope`。
+用户级：`npx -y @algotao/uiscope install --global`。亦可 `npx skills add AlgoTao-dev/uiscope`。
 
 ## CLI 与执行入口
 
-扫描须通过 **`@uiscope/core` 发布的 CLI**；禁止臆造子命令或跳过可执行体。
+扫描须通过 **`@algotao/uiscope` 发布的 CLI**；禁止臆造子命令或跳过可执行体。
 
 在**应用根目录**（`cwd`）按优先级选用：
 
 1. 已声明 `devDependency`：`uiscope <子命令> …`
 2. 本地已装未上 PATH：`npx uiscope …`（或 `npm exec -- uiscope …`）
-3. 未安装：`npx -y @uiscope/core <子命令> …`
+3. 未安装：`npx -y @algotao/uiscope <子命令> …`
 4. 从本技能目录调用且整包在磁盘上：`node scripts/uiscope.mjs <子命令> …`（与 `uiscope` 等价，供 Agent Skill / pi-package 解析）
 
-沙箱或需审批环境：**预先**申请可执行 `uiscope` 或 `npx -y @uiscope/core *`。
+沙箱或需审批环境：**预先**申请可执行 `uiscope` 或 `npx -y @algotao/uiscope *`。
 
 ## 通用规则
 
@@ -45,7 +45,7 @@ npx -y @uiscope/core install
 2. **用户批准**：`optimization.selectable === true` 的项用 **AskQuestion** 勾选（含「暂不处理」）；**仅当用户明确授权「按清单/架构轮执行」时**可跳过逐项勾选，且清单须来自用户或仓库文档，不得默认套用某扩展组件库专有条目。
 3. **方案来源**：用户本轮目标 + 读码 + 扫描结果共同推导；工具 finding 是子集，不是全集。以 `evidence` 核实工具项，**自发现议题**须写明依据（文件/行为/与参照差异）。
 4. **扫描模式**：默认 `uiscope ux`；同一 `--root` 不重复跑 `all`，除非需要样式（`--with-styles` / `all`）。
-5. **报告输出**：写入仓库 `.local/`（`uiscope ux --out` 或 `uiscope all --json`）；不写 `@uiscope/core` 包目录；**不**经 monorepo filter 或间接 npm 脚本调用。
+5. **报告输出**：写入仓库 `.local/`（`uiscope ux --out` 或 `uiscope all --json`）；不写 `@algotao/uiscope` 包目录；**不**经 monorepo filter 或间接 npm 脚本调用。
 6. **改后复扫**：同一 `--root` 再跑 `ux`（或本轮所用模式），核对 `ruleId` 与 severity。
 7. **误报**：先读 `message`、`evidence` 与源码；再考虑 `uiscope.config.ts`、`presets` 或 `rulePack.disabledRules`。
 8. **抛光护栏**（与规则 2 并行，抛光轮也适用）：遵守下文「抛光护栏」；**不因**「创新/观感」绕过壳层绘面契约（契约细节以**当前项目所用 UI 库文档**为准，非本技能内置）。
@@ -259,9 +259,9 @@ flowchart TD
 
 ## 技能副本维护
 
-若仓库内存在**多份同名技能正文**（例如独立包副本与某 preset/扩展包副本），**`@uiscope/core` 内 `skills/uiscope-ux-optimize/` 须保持库无关的通用正文**；扩展库专用步骤、组件名与命令应写在对应 preset 包或应用仓文档中，勿反向写入通用副本。
+若仓库内存在**多份同名技能正文**（例如独立包副本与某 preset/扩展包副本），**`@algotao/uiscope` 内 `skills/uiscope-ux-optimize/` 须保持库无关的通用正文**；扩展库专用步骤、组件名与命令应写在对应 preset 包或应用仓文档中，勿反向写入通用副本。
 
 ## 参考
 
-- `@uiscope/core` 包根 `README.md`  
-- `@uiscope/core` → `src/enhance/registry.ts`  
+- `@algotao/uiscope` 包根 `README.md`  
+- `@algotao/uiscope` → `src/enhance/registry.ts`  
