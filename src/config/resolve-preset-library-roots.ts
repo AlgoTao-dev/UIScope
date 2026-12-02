@@ -20,7 +20,6 @@ function firstExistingDir(candidates: string[]): string | undefined {
   return undefined;
 }
 
-/** `--preset ocpui` 且未配置 libraryRoots 时，从安装路径或 monorepo 推断库源码根 */
 export function resolveAutoLibraryRoots(cwd: string, presetIds: readonly string[]): string[] {
   if (!presetIds.includes('ocpui')) return [];
 
@@ -35,9 +34,7 @@ export function resolveAutoLibraryRoots(cwd: string, presetIds: readonly string[
       path.join(vueDir, 'node_modules/@ocpui/core/vue'),
     ]);
     if (hit) fromPkg.push(toRelative(cwd, hit));
-  } catch {
-    /* 未安装 @ocpui/vue */
-  }
+  } catch {}
   if (fromPkg.length) return fromPkg;
 
   const mono = findMonorepoRoot(cwd);

@@ -15,6 +15,16 @@ description: >-
 下文表格、流程图与「信号→追问」是**已知透镜的示例**，不是穷举清单。未出现在文中的问题（动效、路由、权限、加载策略、业务状态机等）仍可能构成优化空间；**不得**因某行未列出或 `uxFindings` 为空即认定「无优化可做」。
 允许创新性优化建议，为用户提供美丽的外观和优秀的用户体验，以及富有节奏的交互动效(不多余的)
 
+## 安装本技能
+
+在**应用仓库根目录**：
+
+```bash
+npx -y @uiscope/core install
+```
+
+用户级：`npx -y @uiscope/core install --global`。亦可 `npx skills add AlgoTao-dev/uiscope`。
+
 ## CLI 与执行入口
 
 扫描须通过 **`@uiscope/core` 发布的 CLI**；禁止臆造子命令或跳过可执行体。
@@ -22,11 +32,11 @@ description: >-
 在**应用根目录**（`cwd`）按优先级选用：
 
 1. 已声明 `devDependency`：`uiscope <子命令> …`
-2. 本地已装未上 PATH：`pnpm exec uiscope …` 或 `pnpx @uiscope/core uiscope …`
-3. 未安装：`npx -y @uiscope/core uiscope …`（Windows 可用 `npx.cmd`）
+2. 本地已装未上 PATH：`npx uiscope …`（或 `npm exec -- uiscope …`）
+3. 未安装：`npx -y @uiscope/core <子命令> …`
 4. 从本技能目录调用且整包在磁盘上：`node scripts/uiscope.mjs <子命令> …`（与 `uiscope` 等价，供 Agent Skill / pi-package 解析）
 
-沙箱或需审批环境：**预先**申请可执行 `uiscope` 或 `npx -y @uiscope/core uiscope *`（勿仅申请裸 `npx *`）。
+沙箱或需审批环境：**预先**申请可执行 `uiscope` 或 `npx -y @uiscope/core *`。
 
 ## 通用规则
 
@@ -35,7 +45,7 @@ description: >-
 2. **用户批准**：`optimization.selectable === true` 的项用 **AskQuestion** 勾选（含「暂不处理」）；**仅当用户明确授权「按清单/架构轮执行」时**可跳过逐项勾选，且清单须来自用户或仓库文档，不得默认套用某扩展组件库专有条目。
 3. **方案来源**：用户本轮目标 + 读码 + 扫描结果共同推导；工具 finding 是子集，不是全集。以 `evidence` 核实工具项，**自发现议题**须写明依据（文件/行为/与参照差异）。
 4. **扫描模式**：默认 `uiscope ux`；同一 `--root` 不重复跑 `all`，除非需要样式（`--with-styles` / `all`）。
-5. **报告输出**：写入仓库 `.local/`（`uiscope ux --out` 或 `uiscope all --json`）；不写 `@uiscope/core` 包目录；**不**使用 `pnpm --filter` / 包内 `ux:report` 脚本。
+5. **报告输出**：写入仓库 `.local/`（`uiscope ux --out` 或 `uiscope all --json`）；不写 `@uiscope/core` 包目录；**不**经 monorepo filter 或间接 npm 脚本调用。
 6. **改后复扫**：同一 `--root` 再跑 `ux`（或本轮所用模式），核对 `ruleId` 与 severity。
 7. **误报**：先读 `message`、`evidence` 与源码；再考虑 `uiscope.config.ts`、`presets` 或 `rulePack.disabledRules`。
 8. **抛光护栏**（与规则 2 并行，抛光轮也适用）：遵守下文「抛光护栏」；**不因**「创新/观感」绕过壳层绘面契约（契约细节以**当前项目所用 UI 库文档**为准，非本技能内置）。

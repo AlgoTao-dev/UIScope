@@ -2,9 +2,6 @@ import type { UiscopeConfig } from '../types.js';
 
 type RawConfig = Record<string, unknown>;
 
-/**
- * 将 @ocpui/scan 存量配置字段并入 UiscopeConfig（零迁移读入）。
- */
 export function normalizeLegacyScanConfig(raw: RawConfig): Partial<UiscopeConfig> {
   const patch: Partial<UiscopeConfig> = { ...raw } as Partial<UiscopeConfig>;
 

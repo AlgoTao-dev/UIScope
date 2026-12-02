@@ -1,7 +1,3 @@
-/**
- * 设计库对外样式面白名单（组件开放给消费者叠写/引用的类名）
- * 与库内主题真源分离；消费方扫描以此为准，不混入业务项目语义。
- */
 export type LibraryStyleSurface = 'public' | 'internal';
 
 export type LibraryStyleCategory =
@@ -23,7 +19,6 @@ export interface LibraryStyleWhitelistEntry {
   note: string;
 }
 
-/** 通用组件 class（与具体设计库无关）；设计库专有类由 preset 注入 */
 const GENERIC_STYLE_WHITELIST: readonly LibraryStyleWhitelistEntry[] = [
   { className: 'btn', category: 'button', surface: 'public', owner: 'Button', note: '按钮根类；经 customClass 或 DOM 暴露' },
   { className: 'btn-primary', category: 'button', surface: 'public', owner: 'Button', note: 'variant=primary' },

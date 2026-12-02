@@ -19,7 +19,6 @@ export const CONFIG_FILE_CANDIDATES = [
   'uiscope.config.mjs',
 ] as const;
 
-/** 自动发现（未传 --config 时）；字段经 normalizeLegacyScanConfig 并入 */
 export const LEGACY_CONFIG_FILE_CANDIDATES = [
   'ocp-scan.config.ts',
   'ocp-scan.config.mts',

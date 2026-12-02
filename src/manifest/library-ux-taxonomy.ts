@@ -1,6 +1,3 @@
-/**
- * 设计库组件 UX 角色分类（库维护态，不含业务组件名）
- */
 export type UxComponentRole =
   | 'container'
   | 'filter'
@@ -12,7 +9,6 @@ export type UxComponentRole =
   | 'feedback'
   | 'display';
 
-/** 原生 Vue/React 常用组件语义（与 @ocpui/scan 默认 ROLE_MAP 对齐，不含设计库专有组件） */
 const BASE_ROLE_MAP: Record<string, UxComponentRole> = {
   Button: 'form-control',
   Input: 'filter',

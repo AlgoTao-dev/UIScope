@@ -26,13 +26,13 @@ importers:
       postcss-safe-parser:
         specifier: ^7.0.1
         version: 7.1.0(postcss@8.5.34)
+      tsx:
+        specifier: ^4.22.4
+        version: 4.23.15
     devDependencies:
       '@types/node':
         specifier: ^22.10.5
         version: 22.20.7
-      tsx:
-        specifier: ^4.22.4
-        version: 4.23.15
       typescript:
         specifier: ~5.6.3
         version: 5.6.3

@@ -3,7 +3,6 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
-/** 与 @ocpui/scan README / main.ts 对齐的 CLI 旗标（uiscope 侧） */
 const EXPECTED_FLAGS = [
   '--root',
   '--fail-on-warn',

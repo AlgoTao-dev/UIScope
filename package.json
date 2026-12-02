@@ -2,7 +2,7 @@
   "name": "@uiscope/core",
   "version": "0.1.0",
   "displayName": "UIScope",
-  "description": "UIScope — Vue/React 前端界面静态扫描（组件树、样式重载、UX 切面）",
+  "description": "Static Vue/React UI scan: component trees, style overrides, UX facets, and agent skill install.",
   "type": "module",
   "license": "MIT",
   "engines": {
@@ -59,8 +59,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest",
     "test:run": "vitest run",
-    "check": "pnpm typecheck && pnpm test:run",
-    "test:integration": "pnpm test:run src/__tests__/run-scan-ux.spec.ts"
+    "check": "npm run typecheck && npm run test:run",
+    "test:integration": "npm run test:run -- src/__tests__/run-scan-ux.spec.ts",
+    "prepublishOnly": "npm run check"
   },
   "dependencies": {
     "@vue/compiler-dom": "^3.5.13",
@@ -68,11 +69,11 @@
     "fast-glob": "^3.3.3",
     "jiti": "^2.4.2",
     "postcss": "^8.5.6",
-    "postcss-safe-parser": "^7.0.1"
+    "postcss-safe-parser": "^7.0.1",
+    "tsx": "^4.22.4"
   },
   "devDependencies": {
     "@types/node": "^22.10.5",
-    "tsx": "^4.22.4",
     "typescript": "~5.6.3",
     "vitest": "^3.0.0"
   },
@@ -81,6 +82,8 @@
     ".cursor-plugin",
     "bin",
     "LICENSE",
+    "README.md",
+    "README.zh-CN.md",
     "plugin.json",
     "presets",
     "skills",

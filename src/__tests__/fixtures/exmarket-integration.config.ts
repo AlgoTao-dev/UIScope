@@ -1,6 +1,5 @@
 import type { UiscopeConfig } from '../../types.js';
 
-/** 集成测试用：对齐 monorepo apps/web 消费方扫描参数（不依赖应用目录内的配置文件名） */
 export default {
   roots: ['app'],
   ignore: ['**/node_modules/**', '**/.nuxt/**', '**/.output/**'],

@@ -34,13 +34,15 @@ import {
   defaultConfigHintBasename,
   defaultMaintenanceReportBasename,
 } from './brand.js';
+import { parseInstallArgs, printInstallHints, runInstallSkill } from './install-skill.js';
 
 function printHelp() {
   const cmd = cliBrandName();
   console.log(`用法:
-  ${cmd} [tree|styles|facets|ux|all|report|read] [选项]
+  ${cmd} [install|tree|styles|facets|ux|all|report|read] [选项]
 
 子命令:
+  install   安装 Agent skill（uiscope-ux-optimize）到 .cursor/skills；--global 装到用户目录
   tree      组件嵌套树（roots 下 Vue；配置了 libraryImportSources 时默认收窄消费方）
   styles    样式重载 + 溯源链
   facets    UI/UX 切面 + 核心 UX 契约（core-ux）
@@ -88,7 +90,8 @@ function printHelp() {
 }
 
 function parseArgs(argv: string[]) {
-  let mode: ScanMode | 'report' | 'read' = 'all';
+  let mode: ScanMode | 'report' | 'read' | 'install' = 'all';
+  let installArgv: string[] = [];
   const roots: string[] = [];
   let failOnWarn = false;
   let onlyLibraryConsumers: boolean | undefined;
@@ -121,6 +124,11 @@ function parseArgs(argv: string[]) {
 
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
+    if (arg === 'install') {
+      mode = 'install';
+      installArgv = argv.slice(i + 1);
+      break;
+    }
     if (
       arg === 'tree'
       || arg === 'styles'
@@ -283,6 +291,7 @@ function parseArgs(argv: string[]) {
   const parsedEnhance = parseEnhanceCliArgs(enhanceTokens);
   return {
     mode,
+    installOpts: mode === 'install' ? parseInstallArgs(installArgv) : undefined,
     roots,
     failOnWarn,
     onlyLibraryConsumers,
@@ -331,6 +340,15 @@ async function resolveBaseScanConfig(
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const cwd = process.cwd();
+
+  if (args.mode === 'install') {
+    const helpWanted = process.argv.slice(2).some((a) => a === '-h' || a === '--help');
+    if (helpWanted) {
+      printInstallHints();
+      process.exit(0);
+    }
+    process.exit(runInstallSkill(cwd, args.installOpts ?? {}));
+  }
 
   if (args.enhanceInvalid.length) {
     console.error(`${cliTag()} 未知增强项: ${args.enhanceInvalid.join(', ')}`);

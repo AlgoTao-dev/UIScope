@@ -76,7 +76,6 @@ const OCPUI_COMPONENT_ROLES: Record<string, UxComponentRole> = {
   ContentLoading: 'feedback',
 };
 
-/** 启用 `--preset ocpui` 时并入的扫描默认值（应用仓无需单独配置文件） */
 const OCPUI_CONFIG_PATCH = {
   frameworks: ['vue'] as const,
   onlyLibraryConsumers: true,
