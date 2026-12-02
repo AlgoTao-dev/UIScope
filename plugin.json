@@ -3,8 +3,8 @@
   "name": "uiscope-ux-optimize",
   "version": "0.1.0",
   "description": "UIScope — static Vue/React UI scan plus agent skill for UX and architecture optimization",
-  "homepage": "https://github.com/AlgoTao-dev/uiscope",
-  "repository": "https://github.com/AlgoTao-dev/uiscope",
+  "homepage": "https://github.com/AlgoTao-dev/UIScope",
+  "repository": "https://github.com/AlgoTao-dev/UIScope",
   "license": "MIT",
   "keywords": [
     "uiscope",
