@@ -1,6 +1,6 @@
 {
   "name": "@algotao/uiscope",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "displayName": "UIScope",
   "description": "Static Vue/React UI scan: component trees, style overrides, UX facets, and agent skill install.",
   "type": "module",

@@ -7,14 +7,17 @@ import { fileURLToPath } from 'node:url';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 
-function resolvePackageRoot() {
+function resolveCliPath() {
   const require = createRequire(import.meta.url);
   try {
-    return path.dirname(require.resolve('@algotao/uiscope/package.json'));
+    return require.resolve('@algotao/uiscope/bin/uiscope.js');
   } catch {
+    const fromPkgSkill = path.resolve(scriptDir, '../../../..');
+    const nested = path.join(fromPkgSkill, 'bin/uiscope.js');
+    if (fs.existsSync(nested)) return nested;
     const fromSkillLayout = path.resolve(scriptDir, '../../..');
     if (fs.existsSync(path.join(fromSkillLayout, 'bin/uiscope.js'))) {
-      return fromSkillLayout;
+      return path.join(fromSkillLayout, 'bin/uiscope.js');
     }
     throw new Error(
       [
@@ -26,7 +29,7 @@ function resolvePackageRoot() {
   }
 }
 
-const cli = path.join(resolvePackageRoot(), 'bin/uiscope.js');
+const cli = resolveCliPath();
 const child = spawnSync(process.execPath, [cli, ...process.argv.slice(2)], {
   stdio: 'inherit',
   cwd: process.cwd(),
