@@ -37,8 +37,12 @@ jobs:
 
       # Trusted Publisher: AlgoTao-dev / UIScope / publish-npm.yml (allow npm publish)
       # Or set repository secret NPM_TOKEN (Granular publish token).
-      - name: Publish to npm
-        if: steps.pre.outputs.skip != 'true'
+      - name: Publish to npm (NPM_TOKEN)
+        if: steps.pre.outputs.skip != 'true' && secrets.NPM_TOKEN != ''
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --access public
+
+      - name: Publish to npm (OIDC)
+        if: steps.pre.outputs.skip != 'true' && secrets.NPM_TOKEN == ''
         run: npm publish --access public
