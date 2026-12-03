@@ -23,4 +23,22 @@ jobs:
 
       - run: npm install
       - run: npm run check
-      - run: npm publish --access public
+
+      - name: Skip when version already on registry
+        id: pre
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if npm view "@algotao/uiscope@${VERSION}" version 2>/dev/null; then
+            echo "Registry already has @algotao/uiscope@${VERSION}"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Trusted Publisher: AlgoTao-dev / UIScope / publish-npm.yml (allow npm publish)
+      # Or set repository secret NPM_TOKEN (Granular publish token).
+      - name: Publish to npm
+        if: steps.pre.outputs.skip != 'true'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --access public

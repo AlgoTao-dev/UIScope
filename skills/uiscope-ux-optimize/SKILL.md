@@ -17,13 +17,16 @@ description: >-
 
 ## 安装本技能
 
-在**应用仓库根目录**：
+在**应用仓库根目录**（多 Agent，路径对齐 [skills.sh / Vercel skills](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)）：
 
 ```bash
-npx -y @algotao/uiscope install
+npx -y @algotao/uiscope install                    # auto：检测本机已配置的 Agent
+npx -y @algotao/uiscope install -a cursor,codex,pi
+npx -y @algotao/uiscope install -g                  # 用户级
+npx -y @algotao/uiscope install agents              # 列出全部 agent id
 ```
 
-用户级：`npx -y @algotao/uiscope install --global`。亦可 `npx skills add AlgoTao-dev/uiscope`。
+亦可：`npx skills add AlgoTao-dev/UIScope`、`pi install npm:@algotao/uiscope`（同 [Modern Web Guidance](https://github.com/googlechrome/modern-web-guidance)）。
 
 ## CLI 与执行入口
 
@@ -58,7 +61,16 @@ uiscope ux --root <dir> --enhance-all --out <repo>/.local/<name>.md
 uiscope all --config <path-to-style-audit.config.ts> --json > .local/uiscope-style-audit.json
 ```
 
-`--out` 生成同名 `.json`。**跨文件对比**优先 JSON 或完整 Markdown；**单目录快览**可用终端摘要。参数与配置见 npm 包内 `README.md`、`uiscope -h`。若项目通过 **`presets: ['<id>']`**（包内 `presets/<id>/` 或外置模块）接入设计库，在配置或 CLI 中声明即可，本技能不假定具体库名。
+`--out` 生成同名 `.json`。**跨文件对比**优先 JSON 或完整 Markdown；**单目录快览**可用终端摘要。参数与配置见 npm 包内 `README.md`、`uiscope -h`。
+
+**组件库 preset（推荐由 CLI 自动处理，技能不写死库名）**
+
+- 未指定 `--preset` 且未在 `uiscope.config.*` 里声明时，CLI **默认**扫描 `package.json` 依赖：命中各 preset 的 `detectPackages` 或 `@algotao/preset-<id>` 即启用，stderr 打印 `auto-preset: …`（内核不写死库名）。
+- **库无关**全量扫描：`uiscope ux --root <dir> --no-auto-preset`（可与 `--no-config` 联用）。
+- **显式覆盖**：`--preset <id>` 或配置文件 `presets`。
+- **关闭自动**：`package.json` 内 `"uiscope": { "autoPreset": false }`。
+
+Agent 优先执行带上述默认行为的 `npx -y @algotao/uiscope …`，勿在技能正文里硬编码单一组件库命令。
 
 大报告勿整文件读入上下文：先 `uiscope read --file <.json>` 看条数，再 `--section uxFindings --offset <n> --limit <m>`；或对 `.md` 用 `--lines start-end`。程序化 API 见 README「程序化 API」。
 

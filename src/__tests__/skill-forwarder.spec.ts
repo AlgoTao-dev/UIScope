@@ -20,7 +20,7 @@ describe('skill forwarder uiscope.mjs', () => {
 
   it(
     'forwards to published-layout CLI after npm install',
-    () => {
+    async () => {
     const packDir = fs.mkdtempSync(path.join(os.tmpdir(), 'uiscope-pack-'));
     tmpRoots.push(packDir);
     const pack = spawnSync('npm', ['pack', '--pack-destination', packDir], {
@@ -42,8 +42,8 @@ describe('skill forwarder uiscope.mjs', () => {
     const install = spawnSync('npm', ['install', path.join(packDir, tgz!)], { cwd, shell: true });
     expect(install.status).toBe(0);
 
-    expect(runInstallSkill(cwd, {})).toBe(0);
-    const script = path.join(cwd, '.cursor/skills/uiscope-ux-optimize/scripts/uiscope.mjs');
+    expect(await runInstallSkill(cwd, { agents: ['pi'] })).toBe(0);
+    const script = path.join(cwd, '.agents/skills/uiscope-ux-optimize/scripts/uiscope.mjs');
     const r = spawnSync(process.execPath, [script, '--help'], { cwd, encoding: 'utf8' });
     expect(r.status, r.stderr).toBe(0);
     expect(r.stdout).toContain('uiscope [install');

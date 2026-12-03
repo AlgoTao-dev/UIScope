@@ -12,6 +12,21 @@ import { resolveAutoLibraryRoots } from './resolve-preset-library-roots.js';
 
 const CORE_PKG_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
+export function listBuiltinPresetIds(): string[] {
+  const presetsDir = path.join(CORE_PKG_ROOT, 'presets');
+  if (!fs.existsSync(presetsDir)) return [];
+  return fs
+    .readdirSync(presetsDir, { withFileTypes: true })
+    .filter(
+      (d) =>
+        d.isDirectory()
+        && !d.name.startsWith('.')
+        && fs.existsSync(path.join(presetsDir, d.name, 'index.ts')),
+    )
+    .map((d) => d.name)
+    .sort();
+}
+
 function builtinPresetFile(presetId: string): string | undefined {
   const file = path.join(CORE_PKG_ROOT, 'presets', presetId, 'index.ts');
   return fs.existsSync(file) ? file : undefined;

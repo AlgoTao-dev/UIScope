@@ -79,13 +79,19 @@ From your **application repo** root:
 npx -y @algotao/uiscope install
 ```
 
-Copies the [`uiscope-ux-optimize`](skills/uiscope-ux-optimize/SKILL.md) skill to `.cursor/skills/`. User-wide install: `npx -y @algotao/uiscope install --global` (`~/.cursor/skills`).
+Installs [`uiscope-ux-optimize`](skills/uiscope-ux-optimize/SKILL.md) to agent skill directories (default **auto** detect), using the same layout as [`npx skills`](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) (e.g. Cursor project `.agents/skills/`, Codex/Pi `.agents/skills/`, Claude `.claude/skills/`; Cursor global `~/.cursor/skills/`).
+
+```bash
+npx -y @algotao/uiscope install -a cursor,codex,pi
+npx -y @algotao/uiscope install -g
+npx -y @algotao/uiscope install agents
+```
 
 Other marketplaces:
 
 ```bash
-npx skills add AlgoTao-dev/uiscope
-pi install git:github.com/AlgoTao-dev/uiscope
+npx skills add AlgoTao-dev/UIScope
+pi install npm:@algotao/uiscope
 ```
 
 List options: `npx -y @algotao/uiscope install --help`.
@@ -148,7 +154,7 @@ After install use `uiscope …`; otherwise `npx -y @algotao/uiscope …` with th
 
 | Subcommand | Description |
 | --- | --- |
-| `install` | Install Agent skill to `.cursor/skills` (`--global` for home dir) |
+| `install` | Install skill to multiple agents (`-a` / `--all` / `agents`; `-g` global; default auto) |
 | `tree` | Component nesting (library / wrapper / HTML) |
 | `styles` | Whitelist class override counts and trace chains |
 | `facets` | Facets + **core-ux** contract checks |

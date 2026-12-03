@@ -34,15 +34,18 @@ import {
   defaultConfigHintBasename,
   defaultMaintenanceReportBasename,
 } from './brand.js';
+import { resolveAutoPresets } from '../config/detect-presets.js';
+import { printVersionStatus } from './check-update.js';
 import { parseInstallArgs, printInstallHints, runInstallSkill } from './install-skill.js';
 
 function printHelp() {
   const cmd = cliBrandName();
   console.log(`用法:
-  ${cmd} [install|tree|styles|facets|ux|all|report|read] [选项]
+  ${cmd} [install|version|tree|styles|facets|ux|all|report|read] [选项]
 
 子命令:
-  install   安装 Agent skill（uiscope-ux-optimize）到 .cursor/skills；--global 装到用户目录
+  install   安装技能到多 Agent 目录（-a/--agent、--all、agents 列表；默认 auto）；-g 用户级；过期自动刷新
+  version   显示 CLI 版本；--check 对比 npm latest
   tree      组件嵌套树（roots 下 Vue；配置了 libraryImportSources 时默认收窄消费方）
   styles    样式重载 + 溯源链
   facets    UI/UX 切面 + 核心 UX 契约（core-ux）
@@ -59,6 +62,7 @@ function printHelp() {
   --library-consumers-only  仅扫描消费设计库的文件（需 libraryImportSources）
   --framework <vue|react>  参与扫描的框架（可重复；默认 vue+react）
   --preset <id|@pkg>    组件库扩展（可重复；短 id → presets/<id>/ 或外置 @algotao/preset-<id>）
+  --no-auto-preset      不根据 package.json 依赖自动启用 preset（默认会检测）
   --json                JSON 输出
   --threshold <n>       样式 overrideRuleCount（等同 thresholds.style）
   --config <file>       显式加载配置文件
@@ -90,8 +94,9 @@ function printHelp() {
 }
 
 function parseArgs(argv: string[]) {
-  let mode: ScanMode | 'report' | 'read' | 'install' = 'all';
+  let mode: ScanMode | 'report' | 'read' | 'install' | 'version' = 'all';
   let installArgv: string[] = [];
+  let versionCheckRegistry = false;
   const roots: string[] = [];
   let failOnWarn = false;
   let onlyLibraryConsumers: boolean | undefined;
@@ -121,6 +126,7 @@ function parseArgs(argv: string[]) {
   let noWarnOrphanStyles = false;
   const frameworks: UiscopeFramework[] = [];
   const presets: string[] = [];
+  let noAutoPreset = false;
 
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
@@ -128,6 +134,10 @@ function parseArgs(argv: string[]) {
       mode = 'install';
       installArgv = argv.slice(i + 1);
       break;
+    }
+    if (arg === 'version') {
+      mode = 'version';
+      continue;
     }
     if (
       arg === 'tree'
@@ -186,6 +196,10 @@ function parseArgs(argv: string[]) {
     if (arg === '--preset') {
       const next = argv[++i];
       if (next) presets.push(next);
+      continue;
+    }
+    if (arg === '--no-auto-preset') {
+      noAutoPreset = true;
       continue;
     }
     if (arg === '--library-consumers-only') {
@@ -282,6 +296,10 @@ function parseArgs(argv: string[]) {
       if (next != null && next !== '') facetLimit = Number(next);
       continue;
     }
+    if (arg === '--check') {
+      versionCheckRegistry = true;
+      continue;
+    }
     if (arg === '--help' || arg === '-h') {
       printHelp();
       process.exit(0);
@@ -322,6 +340,8 @@ function parseArgs(argv: string[]) {
     noWarnOrphanStyles,
     frameworks,
     presets,
+    noAutoPreset,
+    versionCheckRegistry,
   };
 }
 
@@ -341,13 +361,17 @@ async function main() {
   const args = parseArgs(process.argv.slice(2));
   const cwd = process.cwd();
 
+  if (args.mode === 'version') {
+    process.exit(await printVersionStatus(args.versionCheckRegistry));
+  }
+
   if (args.mode === 'install') {
     const helpWanted = process.argv.slice(2).some((a) => a === '-h' || a === '--help');
     if (helpWanted) {
       printInstallHints();
       process.exit(0);
     }
-    process.exit(runInstallSkill(cwd, args.installOpts ?? {}));
+    process.exit(await runInstallSkill(cwd, args.installOpts ?? {}));
   }
 
   if (args.enhanceInvalid.length) {
@@ -433,8 +457,18 @@ async function main() {
   }
 
   let base = await resolveBaseScanConfig(cwd, args.configFile, args.noConfig);
-  if (args.presets.length) {
-    base = mergeConfig(base, { presets: [...new Set([...(base.presets ?? []), ...args.presets])] });
+  const configPresets = base.presets ?? [];
+  const presetPlan = await resolveAutoPresets({
+    cwd,
+    existingPresets: configPresets,
+    cliPresets: args.presets,
+    noAutoPreset: args.noAutoPreset,
+  });
+  if (presetPlan.autoApplied.length && !args.quiet && !args.json) {
+    console.error(`${cliTag()} auto-preset: ${presetPlan.autoApplied.join(', ')}`);
+  }
+  if (presetPlan.presets.length) {
+    base = mergeConfig(base, { presets: presetPlan.presets });
   }
   if (args.frameworks.length) {
     base = mergeConfig(base, { frameworks: args.frameworks });

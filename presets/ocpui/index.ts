@@ -98,6 +98,7 @@ const OCPUI_CONFIG_PATCH = {
 
 const preset: UiscopePreset = {
   id: 'ocpui',
+  detectPackages: ['@ocpui/vue', '@ocpui/scan', '@ocpui/core', '@ocpui/vue-admin'],
   libraryImportSources: ['@ocpui/vue', '@ocpui/vue/', '~/components/ui/ocp'],
   styleWhitelist: OCPUI_STYLE_WHITELIST,
   componentRoles: OCPUI_COMPONENT_ROLES,

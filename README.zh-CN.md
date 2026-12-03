@@ -79,16 +79,23 @@
 npx -y @algotao/uiscope install
 ```
 
-将 [`uiscope-ux-optimize`](skills/uiscope-ux-optimize/SKILL.md) 安装到 `.cursor/skills/`。用户级：`npx -y @algotao/uiscope install --global`（`~/.cursor/skills`）。
-
-其他来源：
+将 [`uiscope-ux-optimize`](skills/uiscope-ux-optimize/SKILL.md) 安装到当前机器上已识别的 Agent 目录（默认 **auto**）。路径与 [Vercel `npx skills`](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) 一致，例如 Cursor 项目级 `.agents/skills/`、Codex/Pi `.agents/skills/`、Claude Code `.claude/skills/`；Cursor 用户级 `~/.cursor/skills/`。
 
 ```bash
-npx skills add AlgoTao-dev/uiscope
-pi install git:github.com/AlgoTao-dev/uiscope
+npx -y @algotao/uiscope install -a cursor,codex,pi      # 指定 Agent
+npx -y @algotao/uiscope install -g                       # 用户级 auto
+npx -y @algotao/uiscope install agents                   # 列出全部 id 与路径
+npx -y @algotao/uiscope install -a cursor-legacy         # 仅旧版 .cursor/skills
 ```
 
-说明：`npx -y @algotao/uiscope install --help`。
+其他来源（同 [Modern Web Guidance](https://github.com/googlechrome/modern-web-guidance)）：
+
+```bash
+npx skills add AlgoTao-dev/UIScope
+pi install npm:@algotao/uiscope
+```
+
+说明：`npx -y @algotao/uiscope install`（无子参数时等同 `install --help` 提示）。
 
 ### 不添加 devDependency 的扫描
 
@@ -109,6 +116,8 @@ uiscope all --root app --fail-on-warn
 | 全量门禁 | `uiscope all --root <dir> --fail-on-warn` |
 | 设计库默认项 | `uiscope all --preset <id> --root <dir>` |
 | 仅用 CLI 旗标 | 追加 `--no-config` |
+| 库无关（不自动 preset） | `uiscope ux --no-auto-preset` |
+| 自动组件库扩展 | 扫描 `package.json` 依赖 → 各 preset 的 `detectPackages` / `@algotao/preset-<id>`；stderr 打印 `auto-preset` |
 
 `--json` 输出中的 `stats` 片段示例（仅示意结构）：
 
@@ -148,7 +157,7 @@ uiscope -h
 
 | 子命令 | 说明 |
 | --- | --- |
-| `install` | 安装 Agent 技能到 `.cursor/skills`（`--global` 为用户目录） |
+| `install` | 安装技能到多 Agent（`-a` / `--all` / `agents`；`-g` 用户级；默认 auto） |
 | `tree` | 组件嵌套（库 / 封装 / HTML） |
 | `styles` | 白名单 class 重载统计与溯源链 |
 | `facets` | 切面 + **core-ux** 契约 |
