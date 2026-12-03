@@ -1,0 +1,9 @@
+{
+  "name": "uiscope-ux-optimize",
+  "description": "Vue/React static UI scan and UX architecture optimization skill (UIScope).",
+  "version": "0.1.4",
+  "author": {
+    "name": "AlgoTao",
+    "url": "https://github.com/AlgoTao-dev"
+  }
+}

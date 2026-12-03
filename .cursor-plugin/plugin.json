@@ -1,7 +1,7 @@
 {
   "name": "uiscope-ux-optimize",
   "description": "Agent skill and CLI for Vue/React static UI scan (component tree, style overrides, UX facets) and guided architecture-round optimization.",
-  "version": "0.1.0",
+  "version": "0.1.4",
   "author": {
     "name": "UIScope"
   }

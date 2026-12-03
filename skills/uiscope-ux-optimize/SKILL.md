@@ -15,19 +15,6 @@ description: >-
 下文表格、流程图与「信号→追问」是**已知透镜的示例**，不是穷举清单。未出现在文中的问题（动效、路由、权限、加载策略、业务状态机等）仍可能构成优化空间；**不得**因某行未列出或 `uxFindings` 为空即认定「无优化可做」。
 允许创新性优化建议，为用户提供美丽的外观和优秀的用户体验，以及富有节奏的交互动效(不多余的)
 
-## 安装本技能
-
-在**应用仓库根目录**（多 Agent，路径对齐 [skills.sh / Vercel skills](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)）：
-
-```bash
-npx -y @algotao/uiscope install                    # auto：检测本机已配置的 Agent
-npx -y @algotao/uiscope install -a cursor,codex,pi
-npx -y @algotao/uiscope install -g                  # 用户级
-npx -y @algotao/uiscope install agents              # 列出全部 agent id
-```
-
-亦可：`npx skills add AlgoTao-dev/UIScope`、`pi install npm:@algotao/uiscope`（同 [Modern Web Guidance](https://github.com/googlechrome/modern-web-guidance)）。
-
 ## CLI 与执行入口
 
 扫描须通过 **`@algotao/uiscope` 发布的 CLI**；禁止臆造子命令或跳过可执行体。

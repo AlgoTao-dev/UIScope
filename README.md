@@ -79,19 +79,30 @@ From your **application repo** root:
 npx -y @algotao/uiscope install
 ```
 
-Installs [`uiscope-ux-optimize`](skills/uiscope-ux-optimize/SKILL.md) to agent skill directories (default **auto** detect), using the same layout as [`npx skills`](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) (e.g. Cursor project `.agents/skills/`, Codex/Pi `.agents/skills/`, Claude `.claude/skills/`; Cursor global `~/.cursor/skills/`).
+Same as [Modern Web Guidance](https://github.com/googlechrome/modern-web-guidance): on **Node.js 22+** (recommended), **`skills add`** provides interactive scope and agent selection. The package supports **Node ≥ 18**; below 22, `install` **falls back to builtin copy** (use `-a` / `-g` / `--all`).
 
 ```bash
-npx -y @algotao/uiscope install -a cursor,codex,pi
-npx -y @algotao/uiscope install -g
-npx -y @algotao/uiscope install agents
+npx -y @algotao/uiscope install
+npx -y @algotao/uiscope install -g -a cursor -y
+npx -y @algotao/uiscope install --builtin -a cursor
 ```
 
-Other marketplaces:
+Or: `npx skills add AlgoTao-dev/UIScope --skill uiscope-ux-optimize`, `pi install npm:@algotao/uiscope`.
 
-```bash
-npx skills add AlgoTao-dev/UIScope
-pi install npm:@algotao/uiscope
+**Claude Code** (skills under `.claude/skills/`; npm package ships `.claude-plugin/`):
+
+```text
+/plugin marketplace add AlgoTao-dev/UIScope
+/plugin install uiscope-ux-optimize@algotao-dev
+```
+
+Or `npx -y @algotao/uiscope install -a claude-code` (alias `claude`).
+
+**OpenAI Codex** (skills under `.agents/skills/`; ships `.codex-plugin/`):
+
+```text
+codex plugin marketplace add AlgoTao-dev/UIScope
+codex plugin add uiscope-ux-optimize@algotao-dev
 ```
 
 List options: `npx -y @algotao/uiscope install --help`.
@@ -154,7 +165,7 @@ After install use `uiscope …`; otherwise `npx -y @algotao/uiscope …` with th
 
 | Subcommand | Description |
 | --- | --- |
-| `install` | Install skill to multiple agents (`-a` / `--all` / `agents`; `-g` global; default auto) |
+| `install` | Default `skills add` wizard; `--builtin` copy; `-a` / `-g` / `-y` / `agents` |
 | `tree` | Component nesting (library / wrapper / HTML) |
 | `styles` | Whitelist class override counts and trace chains |
 | `facets` | Facets + **core-ux** contract checks |

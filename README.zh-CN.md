@@ -79,23 +79,33 @@
 npx -y @algotao/uiscope install
 ```
 
-将 [`uiscope-ux-optimize`](skills/uiscope-ux-optimize/SKILL.md) 安装到当前机器上已识别的 Agent 目录（默认 **auto**）。路径与 [Vercel `npx skills`](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) 一致，例如 Cursor 项目级 `.agents/skills/`、Codex/Pi `.agents/skills/`、Claude Code `.claude/skills/`；Cursor 用户级 `~/.cursor/skills/`。
+默认与 [Modern Web Guidance](https://github.com/googlechrome/modern-web-guidance) 相同：在 **Node.js 22+**（建议）下内部走 **`skills add AlgoTao-dev/UIScope`**，由 [Vercel skills](https://github.com/vercel-labs/skills) **交互选择**安装位置与 Agent。包本身要求 **Node ≥ 18**；低于 22 时 `install` 会 **builtin 直拷**（可用 `-a` / `-g` / `--all` 指定目标）。
 
 ```bash
-npx -y @algotao/uiscope install -a cursor,codex,pi      # 指定 Agent
-npx -y @algotao/uiscope install -g                       # 用户级 auto
-npx -y @algotao/uiscope install agents                   # 列出全部 id 与路径
-npx -y @algotao/uiscope install -a cursor-legacy         # 仅旧版 .cursor/skills
+npx -y @algotao/uiscope install                   # 22+：交互向导；18–21：直拷 + 提示
+npx -y @algotao/uiscope install -g -a cursor -y   # 非交互，参数转发给 skills（22+）
+npx -y @algotao/uiscope install --builtin -a cursor # 始终直拷（18+）
 ```
 
-其他来源（同 [Modern Web Guidance](https://github.com/googlechrome/modern-web-guidance)）：
+亦可直接：`npx skills add AlgoTao-dev/UIScope --skill uiscope-ux-optimize`、`pi install npm:@algotao/uiscope`。
 
-```bash
-npx skills add AlgoTao-dev/UIScope
-pi install npm:@algotao/uiscope
+**Claude Code**（技能目录 `.claude/skills/`，发布物含 `.claude-plugin/`）：
+
+```text
+/plugin marketplace add AlgoTao-dev/UIScope
+/plugin install uiscope-ux-optimize@algotao-dev
 ```
 
-说明：`npx -y @algotao/uiscope install`（无子参数时等同 `install --help` 提示）。
+或 `npx -y @algotao/uiscope install -a claude-code`（别名 `-a claude`）。
+
+**OpenAI Codex**（技能目录 `.agents/skills/`，发布物含 `.codex-plugin/`）：
+
+```text
+codex plugin marketplace add AlgoTao-dev/UIScope
+codex plugin add uiscope-ux-optimize@algotao-dev
+```
+
+说明：`npx -y @algotao/uiscope install --help`。
 
 ### 不添加 devDependency 的扫描
 
@@ -157,7 +167,7 @@ uiscope -h
 
 | 子命令 | 说明 |
 | --- | --- |
-| `install` | 安装技能到多 Agent（`-a` / `--all` / `agents`；`-g` 用户级；默认 auto） |
+| `install` | 默认 `skills add` 交互安装；`--builtin` 直拷；`-a` / `-g` / `-y` / `agents` |
 | `tree` | 组件嵌套（库 / 封装 / HTML） |
 | `styles` | 白名单 class 重载统计与溯源链 |
 | `facets` | 切面 + **core-ux** 契约 |

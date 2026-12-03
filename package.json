@@ -1,6 +1,6 @@
 {
   "name": "@algotao/uiscope",
-  "version": "0.1.2",
+  "version": "0.1.4",
   "displayName": "UIScope",
   "description": "Static Vue/React UI scan: component trees, style overrides, UX facets, and agent skill install.",
   "type": "module",
@@ -79,6 +79,8 @@
   },
   "files": [
     ".agents",
+    ".claude-plugin",
+    ".codex-plugin",
     ".cursor-plugin",
     "bin",
     "LICENSE",

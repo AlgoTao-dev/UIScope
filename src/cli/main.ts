@@ -44,7 +44,7 @@ function printHelp() {
   ${cmd} [install|version|tree|styles|facets|ux|all|report|read] [选项]
 
 子命令:
-  install   安装技能到多 Agent 目录（-a/--agent、--all、agents 列表；默认 auto）；-g 用户级；过期自动刷新
+  install   默认转发 Vercel skills 交互安装；-a/-g/-y；--builtin 直拷（stamp/force/dry-run/agents）
   version   显示 CLI 版本；--check 对比 npm latest
   tree      组件嵌套树（roots 下 Vue；配置了 libraryImportSources 时默认收窄消费方）
   styles    样式重载 + 溯源链

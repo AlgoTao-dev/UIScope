@@ -11,8 +11,14 @@ import {
   knownAgentIds,
   resolveInstallAgentIds,
 } from './install-targets.js';
+import {
+  canUseSkillsInstaller,
+  runInstallViaSkills,
+  SKILLS_REPO_SLUG,
+  SKILLS_MIN_NODE_MAJOR,
+} from './install-via-skills.js';
 
-const REPO_SLUG = 'AlgoTao-dev/UIScope';
+const REPO_SLUG = SKILLS_REPO_SLUG;
 const SKILL_DIR = 'uiscope-ux-optimize';
 
 export type InstallSkillOptions = {
@@ -23,6 +29,10 @@ export type InstallSkillOptions = {
   listAgents?: boolean;
   force?: boolean;
   checkUpdate?: boolean;
+  /** Copy from package tree (stamp / --force); default install uses Vercel `skills add`. */
+  builtin?: boolean;
+  yes?: boolean;
+  passthrough?: string[];
 };
 
 function packageRoot(): string {
@@ -55,22 +65,28 @@ function writeSkillTo(dest: string, src: string): void {
 export function printInstallHints(): void {
   console.log(`${cliTag('install')} Agent skill — https://github.com/${REPO_SLUG}`);
   console.log('');
-  console.log('Multi-agent (built-in, same paths as npx skills):');
-  console.log('  npx -y @algotao/uiscope install              # auto-detect agents in this project');
-  console.log('  npx -y @algotao/uiscope install -g           # auto-detect in home directory');
-  console.log('  npx -y @algotao/uiscope install -a cursor,codex,pi,claude-code');
-  console.log('  npx -y @algotao/uiscope install --all        # every supported agent path (deduped)');
-  console.log('  npx -y @algotao/uiscope install agents       # list agent ids and paths');
-  console.log('  npx -y @algotao/uiscope install --force      # re-copy even if skill version matches');
-  console.log('  npx -y @algotao/uiscope version --check      # compare CLI vs npm latest');
+  console.log('Default (interactive, like Modern Web Guidance → Vercel skills):');
+  console.log('  npx -y @algotao/uiscope install              # skills add + pick agents / scope');
+  console.log('  npx -y @algotao/uiscope install -g -a cursor');
+  console.log('  npx -y @algotao/uiscope install -y             # non-interactive');
   console.log('');
-  console.log('Ecosystem installers (Modern Web Guidance style):');
-  console.log(`  npx skills add ${REPO_SLUG}`);
+  console.log('Builtin copy (stamp, --force, agents table, dry-run):');
+  console.log('  npx -y @algotao/uiscope install --builtin');
+  console.log('  npx -y @algotao/uiscope install --builtin --all');
+  console.log('  npx -y @algotao/uiscope install agents       # list paths (builtin)');
+  console.log('  npx -y @algotao/uiscope version --check');
+  console.log('');
+  console.log('Claude Code / OpenAI Codex (marketplace, same repo layout as MWG):');
+  console.log(`  /plugin marketplace add ${REPO_SLUG}`);
+  console.log('  /plugin install uiscope-ux-optimize@algotao-dev');
+  console.log(`  codex plugin marketplace add ${REPO_SLUG}`);
+  console.log('  codex plugin add uiscope-ux-optimize@algotao-dev');
+  console.log('');
+  console.log('Also:');
+  console.log(`  npx skills add ${REPO_SLUG} --skill ${SKILL_DIR} -a claude-code -a codex`);
   console.log('  pi install npm:@algotao/uiscope');
-  console.log(`  pi install git:github.com/${REPO_SLUG}`);
   console.log('');
   console.log('After install, run `uiscope` / `npx -y @algotao/uiscope …` on your app.');
-  console.log(`Skill source: skills/${SKILL_DIR}/SKILL.md`);
 }
 
 export function printAgentTable(): void {
@@ -85,6 +101,21 @@ export async function runInstallSkill(cwd: string, options: InstallSkillOptions)
     return 0;
   }
 
+  const useBuiltin = Boolean(options.builtin || options.dryRun || options.force);
+  if (!useBuiltin) {
+    if (!canUseSkillsInstaller()) {
+      console.log(
+        `${cliTag('install')} Tip: Node.js ${SKILLS_MIN_NODE_MAJOR}+ is recommended for interactive \`skills add\` (agent & scope picker). Continuing with builtin copy.`,
+      );
+      return runInstallSkillBuiltin(cwd, options);
+    }
+    return runInstallViaSkills(cwd, options);
+  }
+
+  return runInstallSkillBuiltin(cwd, options);
+}
+
+async function runInstallSkillBuiltin(cwd: string, options: InstallSkillOptions): Promise<number> {
   const src = skillSourceDir();
   if (!fs.existsSync(path.join(src, 'SKILL.md'))) {
     console.error(`${cliTag('install')} skill source missing: ${src}`);
@@ -144,6 +175,23 @@ export async function runInstallSkill(cwd: string, options: InstallSkillOptions)
   return 0;
 }
 
+const INSTALL_KNOWN = new Set([
+  '--global',
+  '-g',
+  '--dry-run',
+  '--all',
+  '--force',
+  '-f',
+  '--no-check-update',
+  '--builtin',
+  '-y',
+  '--yes',
+  '--agent',
+  '-a',
+  'agents',
+  'list-agents',
+]);
+
 export function parseInstallArgs(argv: string[]): InstallSkillOptions {
   let global = false;
   let dryRun = false;
@@ -151,7 +199,10 @@ export function parseInstallArgs(argv: string[]): InstallSkillOptions {
   let listAgents = false;
   let force = false;
   let checkUpdate = true;
+  let builtin = false;
+  let yes = false;
   const agents: string[] = [];
+  const passthrough: string[] = [];
 
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i]!;
@@ -171,6 +222,14 @@ export function parseInstallArgs(argv: string[]): InstallSkillOptions {
       force = true;
       continue;
     }
+    if (arg === '--builtin') {
+      builtin = true;
+      continue;
+    }
+    if (arg === '-y' || arg === '--yes') {
+      yes = true;
+      continue;
+    }
     if (arg === '--no-check-update') {
       checkUpdate = false;
       continue;
@@ -188,6 +247,8 @@ export function parseInstallArgs(argv: string[]): InstallSkillOptions {
       agents.push(arg.slice('--agent='.length));
       continue;
     }
+    if (INSTALL_KNOWN.has(arg)) continue;
+    passthrough.push(arg);
   }
 
   return {
@@ -198,5 +259,8 @@ export function parseInstallArgs(argv: string[]): InstallSkillOptions {
     listAgents,
     force,
     checkUpdate,
+    builtin,
+    yes,
+    passthrough: passthrough.length ? passthrough : undefined,
   };
 }

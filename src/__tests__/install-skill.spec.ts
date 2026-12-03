@@ -20,7 +20,7 @@ describe('install skill', () => {
   it('copies skill into default multi-agent project paths', async () => {
     const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'uiscope-install-'));
     tmpRoots.push(cwd);
-    const code = await runInstallSkill(cwd, { dryRun: false, agents: ['cursor', 'codex'] });
+    const code = await runInstallSkill(cwd, { builtin: true, dryRun: false, agents: ['cursor', 'codex'] });
     expect(code).toBe(0);
     const agentsSkillMd = path.join(cwd, '.agents/skills/uiscope-ux-optimize/SKILL.md');
     expect(fs.existsSync(agentsSkillMd)).toBe(true);
@@ -30,7 +30,7 @@ describe('install skill', () => {
   it('supports cursor-legacy .cursor/skills path', async () => {
     const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'uiscope-install-legacy-'));
     tmpRoots.push(cwd);
-    const code = await runInstallSkill(cwd, { agents: ['cursor-legacy'] });
+    const code = await runInstallSkill(cwd, { builtin: true, agents: ['cursor-legacy'] });
     expect(code).toBe(0);
     expect(fs.existsSync(path.join(cwd, '.cursor/skills/uiscope-ux-optimize/SKILL.md'))).toBe(true);
   });
@@ -38,7 +38,7 @@ describe('install skill', () => {
   it('dry-run does not write files', async () => {
     const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'uiscope-install-dry-'));
     tmpRoots.push(cwd);
-    const code = await runInstallSkill(cwd, { dryRun: true, agents: ['pi'] });
+    const code = await runInstallSkill(cwd, { builtin: true, dryRun: true, agents: ['pi'] });
     expect(code).toBe(0);
     expect(fs.existsSync(path.join(cwd, '.agents/skills/uiscope-ux-optimize'))).toBe(false);
   });
@@ -46,10 +46,10 @@ describe('install skill', () => {
   it('skips re-copy when skill stamp matches current version', async () => {
     const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'uiscope-install-skip-'));
     tmpRoots.push(cwd);
-    expect(await runInstallSkill(cwd, { agents: ['pi'], checkUpdate: false })).toBe(0);
+    expect(await runInstallSkill(cwd, { builtin: true, agents: ['pi'], checkUpdate: false })).toBe(0);
     const skillDir = path.join(cwd, '.agents/skills/uiscope-ux-optimize');
     const mtime1 = fs.statSync(path.join(skillDir, 'SKILL.md')).mtimeMs;
-    expect(await runInstallSkill(cwd, { agents: ['pi'], checkUpdate: false })).toBe(0);
+    expect(await runInstallSkill(cwd, { builtin: true, agents: ['pi'], checkUpdate: false })).toBe(0);
     const mtime2 = fs.statSync(path.join(skillDir, 'SKILL.md')).mtimeMs;
     expect(mtime2).toBe(mtime1);
   });

@@ -93,6 +93,13 @@ export const AGENT_SKILL_LAYOUTS: AgentSkillsLayout[] = [
 
 const LAYOUT_BY_ID = new Map(AGENT_SKILL_LAYOUTS.map((a) => [a.id, a]));
 
+/** User-facing aliases → canonical ids in {@link https://github.com/vercel-labs/skills/blob/main/docs/agents.md agents.md}. */
+const AGENT_ID_ALIASES: Record<string, string> = {
+  claude: 'claude-code',
+  openai: 'codex',
+  'openai-codex': 'codex',
+};
+
 const DEFAULT_AUTO_AGENTS = ['cursor', 'codex', 'pi', 'claude-code', 'github-copilot'] as const;
 
 export function knownAgentIds(): string[] {
@@ -136,7 +143,13 @@ export function resolveInstallAgentIds(input: string[] | undefined, all: boolean
   if (all) return knownAgentIds();
   const tokens = input?.length ? input : ['auto'];
   if (tokens.length === 1 && tokens[0] === 'auto') return detectAgents(cwd, global);
-  const flat = tokens.flatMap((t) => t.split(',').map((s) => s.trim()).filter(Boolean));
+  const flat = tokens.flatMap((t) =>
+    t
+      .split(',')
+      .map((s) => s.trim().toLowerCase())
+      .filter(Boolean)
+      .map((id) => AGENT_ID_ALIASES[id] ?? id),
+  );
   const unknown = flat.filter((id) => !LAYOUT_BY_ID.has(id));
   if (unknown.length) throw new Error(`Unknown agent id(s): ${unknown.join(', ')}`);
   return flat;

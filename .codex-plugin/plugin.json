@@ -1,0 +1,26 @@
+{
+  "name": "uiscope-ux-optimize",
+  "version": "0.1.4",
+  "description": "Vue/React static UI scan and UX architecture optimization skill (UIScope).",
+  "author": {
+    "name": "AlgoTao",
+    "url": "https://github.com/AlgoTao-dev"
+  },
+  "homepage": "https://github.com/AlgoTao-dev/UIScope",
+  "repository": "https://github.com/AlgoTao-dev/UIScope",
+  "license": "MIT",
+  "keywords": [
+    "uiscope",
+    "vue",
+    "react",
+    "ux",
+    "static-analysis",
+    "agent-skill"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "UIScope UX Optimize",
+    "shortDescription": "Static UI scan + UX architecture rounds",
+    "category": "Developer Tools"
+  }
+}
